@@ -12,7 +12,7 @@
                     </span>
 
                     <h1>
-                        Gli oggetti meritano una <span>seconda vita.</span>
+                        Gli oggetti meritano una <span class="span-banner">seconda vita.</span>
                     </h1>
 
                     <p class="mt-4">
@@ -21,13 +21,13 @@
                         più e trova qualcosa che fa per te.
                     </p>
 
-                    <div class="d-flex flex-wrap gap-3 mt-4">
-                        <a href="#" class="btn btn-dark-custom">
+                    <div class="d-flex flex-wrap gap-3 mt-4 align-items-center">
+                        <a href="{{ route('articles.index') }}" class="btn btn-dark-custom p-3">
                             Esplora gli annunci
                             <i class="bi bi-arrow-right ms-2"></i>
                         </a>
 
-                        <a href="#" class="btn btn-primary-custom">
+                        <a href="{{ route('create.articles') }}" class="link-home fw-bold d-none d-md-block p-3">
                             Inizia a vendere
                         </a>
                     </div>
@@ -101,7 +101,7 @@
                     </p>
                 </div>
 
-                <a href="#" class="fw-bold d-none d-md-block">
+                <a href="{{ route('articles.index') }}" class="fw-bold d-none d-md-block">
                     Tutte le categorie <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
@@ -110,7 +110,7 @@
 
                 @foreach ($categories as $category)
                     <div class="col-6 col-md-4 col-lg-2">
-                        <a href="#" class="category-card">
+                        <a href="{{ route('articles.byCategory', $category->id) }}" class="category-card">
                             <div class="category-icon">{{ $category->icon }}</div>
                             <h6>{{ $category->name }}</h6>
                         </a>
@@ -123,7 +123,7 @@
 
 
     {{-- ANNUNCI IN EVIDENZA --}}
-    <section class="section-padding bg-light">
+    <section class="section-padding bg-light" style="border-radius: 25px">
         <div class="container">
 
             <div class="d-flex justify-content-between align-items-end mb-4">

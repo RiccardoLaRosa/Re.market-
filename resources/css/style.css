@@ -33,7 +33,7 @@
  }
 
  .logo-dot {
-     color: #3fb651;
+     color: #f79942;
  }
 
  .nav-link {
@@ -81,6 +81,14 @@
      border-radius: 10px;
      padding: 13px 22px;
      font-weight: 700;
+ }
+
+ .span-banner {
+     background: linear-gradient(135deg, #ffd166, #ff7a59);
+     -webkit-background-clip: text;
+     background-clip: text;
+     color: #ff7a59;
+     -webkit-text-fill-color: transparent;
  }
 
  .btn-dark-custom:hover {
@@ -1095,3 +1103,125 @@
          transition: none;
      }
  }
+
+ /* Colori segnaposto: sostituiscili con quelli del tuo tema */
+ .link-home {
+     --lh-ink: #212529;
+     --lh-accent: #ff7a59;
+     --lh-accent-soft: #ffd166;
+     --lh-ease: cubic-bezier(.65, 0, .35, 1);
+
+     width: fit-content;
+     /* la sottolineatura segue il testo, non la riga intera */
+     padding: .4rem .85rem;
+     border-radius: .6rem;
+     color: var(--lh-ink);
+     text-decoration: none;
+
+     /* Sottolineatura sempre visibile: all'hover sale e riempie tutto il link */
+     background: linear-gradient(90deg, var(--lh-accent-soft), var(--lh-accent)) no-repeat 0 100% / 100% 3px;
+     transition: background-size .4s var(--lh-ease), transform .2s ease;
+ }
+
+ .link-home i {
+     display: inline-block;
+     margin-left: .4rem;
+     transition: transform .4s var(--lh-ease);
+ }
+
+ .link-home:hover,
+ .link-home:focus-visible {
+     color: var(--lh-ink);
+     text-decoration: none;
+     background-size: 100% 100%;
+ }
+
+ .link-home:hover i,
+ .link-home:focus-visible i {
+     transform: translateX(6px);
+ }
+
+ .link-home:focus-visible {
+     outline: 3px solid var(--lh-accent);
+     outline-offset: 3px;
+ }
+
+ .link-home:active {
+     transform: translateY(1px);
+ }
+
+ @media (prefers-reduced-motion: reduce) {
+
+     .link-home,
+     .link-home i {
+         transition: none;
+     }
+ }
+
+.btn-login-wow {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    padding: 6px 15px;
+    border: 1px solid #ff7a59;
+    border-radius: 12px;
+
+    color: #172019;
+    background: linear-gradient(135deg, #ffd166, #ff9565);
+
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    transition: all 0.35s ease;
+    box-shadow: 0 3px 10px rgba(255, 122, 89, 0.15);
+}
+
+/* Effetto luce */
+.btn-login-wow::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+    transition: left 0.65s ease;
+    z-index: -1;
+}
+
+/* Hover */
+.btn-login-wow:hover {
+    color: #172019;
+    background: #ff9565;
+    border-color: #ff9565;
+
+    transform: translateY(-3px) scale(1.03);
+
+    box-shadow:
+        0 7px 18px rgba(255, 122, 89, 0.3),
+        0 0 12px rgba(255, 122, 89, 0.2);
+}
+
+.btn-login-wow:hover::before {
+    left: 150%;
+}
+
+/* Click */
+.btn-login-wow:active {
+    transform: scale(0.97);
+}
+
+/* Focus */
+.btn-login-wow:focus-visible {
+    outline: 3px solid rgba(255, 122, 89, 0.4);
+    outline-offset: 4px;
+}

@@ -1,16 +1,20 @@
 <x-layout>
 
-  <section class=" pt-5 bg-light">
+    <section class=" pt-5 bg-light mt-4" style="border-radius: 25px">
         <div class="container">
 
-            <div class="d-flex justify-content-between align-items-end mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
-                    <span class="product-category hero-label p-2 rounded">Vetrina <i class="bi bi-app-indicator"></i></span>
+                    <span class="product-category hero-label p-2 rounded">Vetrina <i
+                            class="bi bi-app-indicator"></i></span>
                     <h2 class="section-title mt-2">Annunci</h2>
                     <p class="section-subtitle mb-0">
                         Dai un'occhiata agli ultimi oggetti pubblicati.
                     </p>
                 </div>
+                <a href="{{ route('welcome') }}" class="link-home fw-bold d-none d-md-block">
+                    Torna alla Home <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
 
             <div class="row g-3">
